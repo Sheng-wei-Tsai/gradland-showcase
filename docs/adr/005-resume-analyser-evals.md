@@ -12,6 +12,14 @@ The resume analyser is the feature users judge Gradland on. Its behaviour depend
 - [`eval-resume-analyser.yml`](https://github.com/Sheng-wei-Tsai/gradland/blob/main/.github/workflows/eval-resume-analyser.yml) runs on every pull request that touches the prompt, the parser, the cases or the runner. One run per case keeps a PR check at about US$0.25; three runs per case are run locally before merging prompt changes (`npm run eval:resume`).
 - Each run records pass rate, schema validity, score spread for the same resume, tokens and cost.
 
+## What the first run found
+The first run, on the production settings at the time (Claude Sonnet 4.6, `max_tokens: 2048`), passed 2 of 36 runs. A full analysis needs about 2,000–2,600 output tokens, so 34 of 36 answers were cut off mid-JSON. Most of those would have reached users as "Analysis failed". The fix raised the limit to 4096, logs a cut-off by name, and moved to Claude Haiku 5.5 with thinking off:
+
+| | Sonnet 4.6, 2048 tokens | Haiku 5.5, 4096 tokens |
+|---|---|---|
+| Runs passing every check | 6% (2/36) | 83% (30/36) |
+| Cost per analysis | US$0.040 | US$0.002 |
+
 ## Baseline (30 November 2026)
 Claude Haiku 5.5, 12 cases × 3 runs ([full report](https://github.com/Sheng-wei-Tsai/gradland/blob/main/evals/resume-analyser/results/baseline.md)):
 

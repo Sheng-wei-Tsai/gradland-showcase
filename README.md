@@ -21,7 +21,7 @@ The full source is public. The main repo is large, so this page is a guided tour
 | Stack | Next.js 16 (App Router), React 19, TypeScript (strict), Supabase (PostgreSQL, Auth, Row-Level Security), Stripe, Vercel |
 | AI | Claude Haiku 5.5 for resume analysis, Claude Sonnet 4.6 for long-document research, Claude Haiku 4.5 for batch content pipelines, GPT-4o-mini for cheap high-volume calls |
 | Quality gates | 80 Vitest test files, `npm audit`, lockfile sync check, content validation and `next build` before every deploy; CodeQL scanning; Sentry in production |
-| Evals | Resume analyser scored against 12 labelled cases on every PR that touches its prompt or parser ([ADR-005](docs/adr/005-resume-analyser-evals.md)) |
+| Evals | Resume analyser scored against 12 labelled cases on every PR that touches its prompt or parser. The first run caught a token-limit bug failing 34 of 36 runs; the fix took the pass rate from 6% to 83% at 95% lower cost ([ADR-005](docs/adr/005-resume-analyser-evals.md)) |
 | Automation | 21 GitHub Actions workflows: deploys, a daily AU IT job scraper, content pipelines, and a weekly dependency-audit fix that opens its own tested PR |
 | Data | 34 numbered SQL migrations with Row-Level Security policies |
 | History | 1,350+ commits between March and November 2026 |
